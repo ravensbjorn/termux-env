@@ -1,0 +1,17 @@
+add_newline = false
+format = "$directory$git_branch$git_status$character"
+
+[directory]
+style = "bold #88C0D0"
+truncation_length = 3
+
+[git_branch]
+symbol = " "
+style = "bold #81A1C1"
+
+[git_status]
+style = "bold #EBCB8B"
+
+[character]
+success_symbol = "[❯](bold #A3BE8C)"
+error_symbol = "[❯](bold #BF616A)"
