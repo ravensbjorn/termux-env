@@ -110,3 +110,9 @@ if command -v fish >/dev/null 2>&1 && [ "$(basename "${SHELL:-}")" != "fish" ]; 
 fi
 
 log "Environment ready! Restart NewTermux or run 'fish' now."
+
+# Restore Tide prompt variables, completions & conf.d
+mkdir -p "$HOME/.config/fish/conf.d" "$HOME/.config/fish/completions"
+cp -f "$REPO_DIR/fish/fish_variables" "$HOME/.config/fish/fish_variables"
+cp -rf "$REPO_DIR/fish/conf.d/"* "$HOME/.config/fish/conf.d/" 2>/dev/null || true
+cp -rf "$REPO_DIR/fish/completions/"* "$HOME/.config/fish/completions/" 2>/dev/null || true

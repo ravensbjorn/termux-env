@@ -3,7 +3,7 @@ set -g fish_greeting ""
 if status is-interactive
     echo -e "\033[1;36mᛟ RAVENSBJORN // INTELLIGENT SPEED\033[0m"
     if command -q starship
-        starship init fish | source
+        # starship init fish | source
     end
 end
 
