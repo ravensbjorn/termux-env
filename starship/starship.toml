@@ -1,17 +1,39 @@
-add_newline = false
-format = "$directory$git_branch$git_status$character"
+add_newline = true
+format = """
+[╭─](bold #4C566A)$directory$git_branch$git_status$c$python$cmd_duration
+$line_break
+[╰─](bold #4C566A)$character"""
 
 [directory]
 style = "bold #88C0D0"
 truncation_length = 3
+truncation_symbol = "…/"
+read_only = "   "
 
 [git_branch]
-symbol = " "
+symbol = " "
 style = "bold #81A1C1"
+format = " [│](bold #4C566A) [$symbol$branch]($style)"
 
 [git_status]
 style = "bold #EBCB8B"
+format = " [$all_status$ahead_behind]($style)"
+
+[c]
+symbol = " "
+style = "bold #8FBCBB"
+format = " [│](bold #4C566A) [$symbol$version]($style)"
+
+[python]
+symbol = " "
+style = "bold #A3BE8C"
+format = " [│](bold #4C566A) [$symbol$version]($style)"
+
+[cmd_duration]
+min_time = 500
+style = "bold #D08770"
+format = " [│](bold #4C566A) [⏱ $duration]($style)"
 
 [character]
-success_symbol = "[❯](bold #A3BE8C)"
+success_symbol = "[❯](bold #88C0D0)"
 error_symbol = "[❯](bold #BF616A)"
