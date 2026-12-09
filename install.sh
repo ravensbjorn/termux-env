@@ -3,7 +3,7 @@ set -euo pipefail
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 CORE_PACKAGES=(git openssh fish neovim curl)
-OPTIONAL_PACKAGES=(starship unzip clang python file)
+OPTIONAL_PACKAGES=(starship unzip file clang lldb gdb cmake ninja make binutils llvm pkg-config python python-pip uv ruff)
 FONT_URL="https://githubusercontent.com"
 
 log()  { printf "\033[1;36m[RAVENSBJORN]\033[0m %s\n" "$1"; }
@@ -116,3 +116,8 @@ mkdir -p "$HOME/.config/fish/conf.d" "$HOME/.config/fish/completions"
 cp -f "$REPO_DIR/fish/fish_variables" "$HOME/.config/fish/fish_variables"
 cp -rf "$REPO_DIR/fish/conf.d/"* "$HOME/.config/fish/conf.d/" 2>/dev/null || true
 cp -rf "$REPO_DIR/fish/completions/"* "$HOME/.config/fish/completions/" 2>/dev/null || true
+
+# Ensure core Python testing and REPL tools are installed
+if command -v pip >/dev/null 2>&1; then
+  pip install -q --upgrade pytest ipython 2>/dev/null || true
+fi
