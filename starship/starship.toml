@@ -1,12 +1,5 @@
 add_newline = false
-format = """
-[┌─](bold #3B4252)[ ᛟ ravensbjorn ](bold #ECEFF4 bg:#1B222C)[](fg:#1B222C bg:#25303F)[ $directory ](bold #88C0D0 bg:#25303F)[](fg:#25303F)$git_branch$git_status
-$fill$c$python$cmd_duration
-$line_break
-[└─](bold #3B4252)$character"""
-
-[fill]
-symbol = " "
+format = "[┌─](bold #3B4252)[ ᛟ ravensbjorn ](bold #ECEFF4 bg:#1B222C)[](fg:#1B222C bg:#25303F)[ $directory ](bold #88C0D0 bg:#25303F)[](fg:#25303F)$git_branch$git_status$c$python$cmd_duration$line_break[└─](bold #3B4252)$character"
 
 [directory]
 style = "bold #88C0D0 bg:#25303F"
